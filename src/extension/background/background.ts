@@ -248,8 +248,8 @@ onMessage(InternalEvent.Loaded, async ({ sender }) => {
 });
 
 /**
-- Opens a connector window for the request. Identical requests made while the first
-- one is still pending share its result instead of opening a new window.
+ * Opens a connector window for the request. Identical requests made while the first
+ * one is still pending share its result instead of opening a new window.
  */
 function openWindow<T extends AsyncRequestType>(
   request: T,
@@ -272,10 +272,10 @@ function openWindow<T extends AsyncRequestType>(
 }
 
 /**
-- MV3 service workers are terminated after ~30 seconds without events, which would drop
-- pending requests while the user is still interacting with the connector window. Calling
-- an extension API periodically resets the idle timer.
-- https://developer.chrome.com/docs/extensions/develop/migrate/to-service-workers#keep_a_service_worker_alive_until_a_long-running_operation_is_finished
+ * MV3 service workers are terminated after ~30 seconds without events, which would drop
+ * pending requests while the user is still interacting with the connector window. Calling
+ * an extension API periodically resets the idle timer.
+ * https://developer.chrome.com/docs/extensions/develop/migrate/to-service-workers#keep_a_service_worker_alive_until_a_long-running_operation_is_finished
  */
 function startKeepAlive() {
   if (keepAliveTimer) return;
